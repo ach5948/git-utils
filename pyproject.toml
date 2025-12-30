@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "git-stats"
+version = "1.0.0"
+requires-python = ">=3.8"
+
+[project.scripts]
+git-stats = "git_stats:main"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "git_stats.py",
+    "pyproject.toml",
+    "py.typed",
+]
+
+[tool.hatch.build.targets.wheel]
+include = ["git_stats.py"]
