@@ -1,0 +1,11 @@
+_git_stats()
+{
+    case "$cur" in
+        -|--*)
+            __gitcomp "--reverse --no-number --no-log --no-files --no-color --combined"
+            ;;
+        *)
+            __git_complete_refs
+            ;;
+    esac
+}

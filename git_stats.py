@@ -521,12 +521,6 @@ class Stats:
 def main(argv: t_.Optional[list[str]] = None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--no-log",
-        action="store_false",
-        dest="log",
-        help="Don't show commit log",
-    )
-    parser.add_argument(
         "--reverse",
         action="store_true",
         help="Show most recent commits first. This is backwards from `git log`",
@@ -537,16 +531,22 @@ def main(argv: t_.Optional[list[str]] = None) -> None:
         help="Show aggregate results instead of per commit. Also sets --no-log",
     )
     parser.add_argument(
-        "--no-files",
-        action="store_false",
-        dest="files",
-        help="Don't show color on output",
-    )
-    parser.add_argument(
         "--no-color",
         action="store_false",
         dest="color",
-        help="Don't show color on output",
+        help="Don't use colors",
+    )
+    parser.add_argument(
+        "--no-files",
+        action="store_false",
+        dest="files",
+        help="Don't show file change info"
+    )
+    parser.add_argument(
+        "--no-log",
+        action="store_false",
+        dest="log",
+        help="Don't show commit log",
     )
     parser.add_argument(
         "--no-number",
